@@ -1,0 +1,28 @@
+package com.org.domain.entity
+
+data class RecipeInfoEntity(
+    val id: Int,
+    val image: String,
+    val imageType: String,
+    val title: String,
+    val readyInMinutes: Int,
+    val servings: Int,
+    val sourceUrl: String,
+    val vegetarian: Boolean,
+    val vegan: Boolean,
+    val glutenFree: Boolean,
+    val dairyFree: Boolean,
+    val veryHealthy: Boolean,
+    val cheap: Boolean,
+    val veryPopular: Boolean,
+    val sustainable: Boolean,
+    val weightWatcherSmartPoints: Int,
+    val gaps: String,
+    val aggregateLikes: Int,
+    val healthScore: Double,
+    val pricePerServing: Double,
+    val summary: String,
+    val dishTypes: List<String>,
+    val instructions: String,
+    val spoonacularScore: Double,
+)

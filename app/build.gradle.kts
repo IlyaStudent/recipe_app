@@ -1,3 +1,6 @@
+import java.util.Properties
+import kotlin.apply
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -5,6 +8,16 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
 }
+
+private val keystorePropertiesFile = rootProject.file("keystore.properties")
+private val keystoreProperties = keystorePropertiesFile.inputStream().use { inputStream ->
+    Properties().apply {
+        load(inputStream)
+    }
+}
+
+private val apiUrl = keystoreProperties.getProperty("API_URL")
+private val apiKey = keystoreProperties.getProperty("API_KEY")
 
 android {
     namespace = "com.org.recipeapp"
@@ -18,6 +31,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "API_URL", apiUrl)
+        buildConfigField("String", "API_KEY", apiKey)
     }
 
     buildTypes {
@@ -38,6 +53,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -56,11 +72,8 @@ dependencies {
     implementation(libs.dagger)
     implementation(libs.androidx.appcompat.resources)
     implementation(libs.androidx.compose.material.core)
+    implementation(libs.androidx.ui.text)
     ksp(libs.dagger.compiler)
-
-    // Coil
-    implementation(libs.coil.compose)
-    implementation(libs.coil.network.okhttp)
 
     // Compose navigation
     implementation(libs.androidx.navigation.compose)
